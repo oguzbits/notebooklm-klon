@@ -12,7 +12,7 @@ A re-build of NotebookLM. The focus is the path from source to verifiable citati
 
 |             |                                                                                                                                                                            |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Live demo   | https://128-140-11-37.sslip.io                                                                                                                                             |
+| Live demo   | Currently offline (Hetzner server shut down); run locally with `pnpm dev` or the offline server below.                                                                     |
 | Demo access | On the sign-in page, **„Demo ausprobieren“** (try the demo): a guest account with its own copy of the demo notebook, no email and no password. It is deleted after 7 days. |
 
 ## What it can do
@@ -195,7 +195,7 @@ Create the demo notebook (needs the key, ingests three sample documents once): s
 
 ## Deployment
 
-Hetzner Cloud with Docker Compose and Caddy (automatic HTTPS). [deploy.yml](.github/workflows/deploy.yml) builds the image and starts the stack over SSH as soon as CI on `main` is green. Setup, operation, backup and troubleshooting: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+Prepared for Hetzner Cloud with Docker Compose and Caddy (automatic HTTPS). [deploy.yml](.github/workflows/deploy.yml) builds the image and starts the stack over SSH via manual `workflow_dispatch` (automatic deployment on `main` and [uptime.yml](.github/workflows/uptime.yml) are paused while the server is offline). Setup, operation, backup and troubleshooting: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Where it would break first
 

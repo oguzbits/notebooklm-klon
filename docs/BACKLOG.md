@@ -12,6 +12,7 @@ M10 is deliberately not built (see below); M4 does not apply (see below). The fe
 
 Gates at the latest state: `pnpm check`, `pnpm test`, `pnpm test:db` and `pnpm e2e` green.
 Not checked: screen readers on real devices, real mobile devices, Semgrep locally (runs in CI).
+Hosting status: the Hetzner live demo server is currently shut down; automatic deploy (`deploy.yml`) and scheduled uptime checks (`uptime.yml`) are paused.
 
 ## Decisions of the user
 

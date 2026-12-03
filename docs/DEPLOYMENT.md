@@ -52,12 +52,12 @@ What only you can do is in bold here.
    By hand works too: the steps are in comments in [provision.sh](../deploy/provision.sh) and in
    [bootstrap.sh](../deploy/bootstrap.sh).
 
-4. **First deploy:** Actions > Deploy > Run workflow. After that it runs after every green CI run on `main`.
+4. **First deploy:** Actions > Deploy > Run workflow. Automatic deployment after green CI on `main` (`workflow_run` in [deploy.yml](../.github/workflows/deploy.yml)) is currently paused while no server is running; re-enable it when a server is active.
    For Sentry: put `SENTRY_DSN` (project `notebooklm-hono`) in `server.env` and set the GitHub secrets `SENTRY_WEB_DSN`
    (project `notebooklm-react`) and `SENTRY_AUTH_TOKEN` (organization token, for the source maps). All of this is optional; without the values nothing is sent.
 5. **Create the demo notebook** (once, see below).
-6. **Uptime check:** the workflow `Uptime` calls `https://<hostname>/health` every 15 minutes; a red run
-   is the alarm (GitHub sends an email). Optionally UptimeRobot as well. Then enter the live link and demo access in
+6. **Uptime check:** the workflow `Uptime` ([uptime.yml](../.github/workflows/uptime.yml)) calls `https://<hostname>/health` every 15 minutes when its `schedule` trigger is enabled; a red run
+   is the alarm (GitHub sends an email). Currently the schedule is paused while the server is offline. Optionally UptimeRobot as well. Then enter the live link and demo access in
    the [README](../README.md).
 
 ### Create the demo notebook
@@ -79,14 +79,14 @@ quota) and can be repeated. The `POSTGRES_PASSWORD` is in `/srv/nlm/server.env`.
 All commands on the server as `deploy`, in the directory `/srv/nlm`. Shorthand:
 `dc() { docker compose -f docker-compose.prod.yml --env-file server.env "$@"; }`
 
-| Task                    | Command                                                             |
-| ----------------------- | ------------------------------------------------------------------- |
-| Check the state         | `dc ps` and `curl -s https://<hostname>/health`                     |
-| App logs                | `dc logs -f --tail 100 app`                                         |
-| Memory and CPU          | `docker stats --no-stream`                                          |
-| Roll out a new version  | Merge to `main` (after green CI) or Actions > Deploy > Run workflow |
-| Roll out an old version | Actions > Deploy > Run workflow with the older branch or tag        |
-| Restart                 | `dc restart app`                                                    |
+| Task                    | Command                                                                                                        |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Check the state         | `dc ps` and `curl -s https://<hostname>/health`                                                                |
+| App logs                | `dc logs -f --tail 100 app`                                                                                    |
+| Memory and CPU          | `docker stats --no-stream`                                                                                     |
+| Roll out a new version  | Actions > Deploy > Run workflow (or re-enable `workflow_run` in [deploy.yml](../.github/workflows/deploy.yml)) |
+| Roll out an old version | Actions > Deploy > Run workflow with the older branch or tag                                                   |
+| Restart                 | `dc restart app`                                                                                               |
 
 Memory limits in [docker-compose.prod.yml](../deploy/docker-compose.prod.yml): app 1.5 GB, Postgres 1 GB (`shared_buffers`
 256 MB), SeaweedFS 512 MB, Caddy 256 MB. These are estimates, not a measurement: whether they fit is shown by `docker stats`, and a

@@ -7,11 +7,13 @@ name: Deploy
 #   DEPLOY_KNOWN_HOSTS the line of the server from `ssh-keyscan` (pins the host key)
 #   SENTRY_WEB_DSN    the DSN of the browser project in Sentry (optional)
 #   SENTRY_AUTH_TOKEN organization token of Sentry for the upload of source maps (optional)
+# Automatic deploy after CI on main is paused while the Hetzner server is offline;
+# trigger manually via workflow_dispatch or re-enable workflow_run when a server is running.
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
-    branches: [main]
+  # workflow_run:
+  #   workflows: [CI]
+  #   types: [completed]
+  #   branches: [main]
   workflow_dispatch:
 
 permissions:

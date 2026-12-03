@@ -2,9 +2,10 @@ name: Uptime
 
 # A red run is the alert: GitHub mails the person who last changed this file. The public repository
 # has no Actions minute limit. GitHub may delay a scheduled run by several minutes.
+# Schedule paused while the Hetzner server is offline; re-enable when a live server is running.
 on:
-  schedule:
-    - cron: '*/15 * * * *'
+  # schedule:
+  #   - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions: {}

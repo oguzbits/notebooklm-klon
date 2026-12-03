@@ -6,8 +6,8 @@ is not is in the last column. Guide for an alert: [RUNBOOK.md](RUNBOOK.md).
 
 | Objective               | Target (30 days)                                                         | Measurement                                                                  | Measured today                                  |
 | ----------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------- | ----------------------------------------------- |
-| Availability            | 99.5 % of the checks of `/health` answer with 200                        | Workflow [uptime.yml](../.github/workflows/uptime.yml), every 15 minutes     | Yes, as a red or green run; no evaluation       |
-| Ingestion completes     | No source longer than 15 minutes without a result (`stalledSources` = 0) | `/health`, field `stalledSources`                                            | Yes, in the same workflow                       |
+| Availability            | 99.5 % of the checks of `/health` answer with 200                        | Workflow [uptime.yml](../.github/workflows/uptime.yml), every 15 minutes     | Paused while the Hetzner server is offline      |
+| Ingestion completes     | No source longer than 15 minutes without a result (`stalledSources` = 0) | `/health`, field `stalledSources`                                            | Paused while the Hetzner server is offline      |
 | Error-free requests     | 99 % without a 5xx response                                              | Sentry (unexpected errors), Caddy access log                                 | Partly: errors yes, total number of requests no |
 | Time to first chat byte | 95 % of the answers start within 5 seconds                               | Time to the first piece of the stream                                        | No                                              |
 | Citation accuracy       | No drop of the baseline measures by more than `GATE_TOLERANCE`           | `pnpm eval:live` against [baseline.json](../apps/api/src/eval/baseline.json) | Yes, by hand and on changes to the chat         |
