@@ -68,7 +68,7 @@ services:
 
   db:
     # Same image as pg18 when pinned (pgvector 0.8.7 on Postgres 18); a major upgrade is a deliberate step.
-    image: pgvector/pgvector:0.8.7-pg18
+    image: pgvector/pgvector:1.0.0-pg18
     restart: unless-stopped
     logging: *logging
     mem_limit: 1g
