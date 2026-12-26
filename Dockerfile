@@ -1,6 +1,6 @@
 # One image: the API serves the built web app (WEB_DIST_DIR). The build stage needs the whole
 # workspace; the final stage holds only the bundle, the migrations and the web build.
-FROM node:24.21.0-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6 AS build
+FROM node:26.15.1-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS build
 WORKDIR /app
 RUN corepack enable
 # The slim image has no root certificates, so the upload of the source maps could not reach Sentry (TLS).
@@ -16,7 +16,7 @@ COPY . .
 RUN --mount=type=secret,id=sentry_auth_token,env=SENTRY_AUTH_TOKEN \
     pnpm install --frozen-lockfile && pnpm build
 
-FROM node:24.21.0-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6
+FROM node:26.15.1-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
 WORKDIR /app
 ARG GIT_SHA=unknown
 ENV NODE_ENV=production
